@@ -3,32 +3,32 @@ Packages:
   - Version: 1.16.1
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-11-16
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.16.1/DLsiteMetadata_1_16_1.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.16.1/DLsiteMetadata_1_16_1.pext
     Changelog:
       - Fix some metadata fields not being fetched
   - Version: 1.16
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-11-06
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.16/DLsiteMetadata_1_16.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.16/DLsiteMetadata_1_16.pext
     Changelog:
       - Add option to include AI-generated works in search results
       - Fix AI-generated works metadata not being fetched
   - Version: 1.15.2
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-08-24
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.15.2/DLsiteMetadata_1_15_2.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.15.2/DLsiteMetadata_1_15_2.pext
     Changelog:
       - Add option to assign Supported Languages to metadata field
   - Version: 1.15.1
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-07-15
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.15.1/DLsiteMetadata_1_15_1.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.15.1/DLsiteMetadata_1_15_1.pext
     Changelog:
       - Fix quick search by id
   - Version: 1.15
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-07-15
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.15/DLsiteMetadata_1_15.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.15/DLsiteMetadata_1_15.pext
     Changelog:
       - Add option to select which Playnite fields to assign DLsite Genres to
       - Add option to assign game product format to Playnite Genres
@@ -36,34 +36,34 @@ Packages:
   - Version: 1.14
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-05-19
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.14/DLsiteMetadata_1_14.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.14/DLsiteMetadata_1_14.pext
     Changelog:
       - Fix missing rating
       - Improve game title and rating accuracy
   - Version: 1.13.3
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-04-11
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.13.3/DLsiteMetadata_1_13_3.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.13.3/DLsiteMetadata_1_13_3.pext
     Changelog:
       - Fix multiples author as developers
       - Fix incorrect date if time included
   - Version: 1.13.2
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-03-19
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.13.2/DLsiteMetadata_1_13_2.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.13.2/DLsiteMetadata_1_13_2.pext
     Changelog:
       - Fix missing fields Icon, Publishers and Tags in metadata import
       - Upgrade dependencies
   - Version: 1.13.1
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-02-20
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.13.1/DLsiteMetadata_1_13_1.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.13.1/DLsiteMetadata_1_13_1.pext
     Changelog:
       - Add Features to supported fields
   - Version: 1.13
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-02-19
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.13/DLsiteMetadata_1_13.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.13/DLsiteMetadata_1_13.pext
     Changelog:
       - Add setting to include Product Format as Features
       - Add setting to include File Format as Features
@@ -71,7 +71,7 @@ Packages:
   - Version: 1.12
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-02-18
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.12/DLsiteMetadata_1_12.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.12/DLsiteMetadata_1_12.pext
     Changelog:
       - Support RE work id for compatibility
       - Skip search if the game name is work id or link
@@ -80,7 +80,7 @@ Packages:
   - Version: 1.11
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2025-01-11
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.11/DLsiteMetadata_1_11.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.11/DLsiteMetadata_1_11.pext
     Changelog:
       - Add search games directly by its ID instead of the full URL
       - Fix no games found when a space is in the name
@@ -89,7 +89,7 @@ Packages:
   - Version: 1.1
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2024-09-21
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.1/DLsiteMetadata_1_1.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.1/DLsiteMetadata_1_1.pext
     Changelog:
       - Add option to search from all categories at once
       - Update extension logo
@@ -99,13 +99,13 @@ Packages:
   - Version: 1.0.2
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2024-09-21
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.0.2/DLsiteMetadata_db03c8d9-645a-4359-aafb-01cda945f301_1_0_2.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.0.2/DLsiteMetadata_db03c8d9-645a-4359-aafb-01cda945f301_1_0_2.pext
     Changelog:
       - Fix game search by title 
   - Version: 1.0.1
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2024-06-04
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.0.1/DLsiteMetadata_db03c8d9-645a-4359-aafb-01cda945f301_1_0_1.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.0.1/DLsiteMetadata_db03c8d9-645a-4359-aafb-01cda945f301_1_0_1.pext
     Changelog:
       - Fix missing value
       - Add more logs for debugging purpose
@@ -114,6 +114,6 @@ Packages:
   - Version: 1.0
     RequiredApiVersion: 6.11.0
     ReleaseDate: 2024-06-03
-    PackageUrl: https://github.com/Mysterken/DLsiteMetadata/releases/download/v1.0.0/DLsiteMetadata_db03c8d9-645a-4359-aafb-01cda945f301_1_0.pext
+    PackageUrl: https://github.com/vagueposter/DLsiteMetadata/releases/download/v1.0.0/DLsiteMetadata_db03c8d9-645a-4359-aafb-01cda945f301_1_0.pext
     Changelog:
       - Initial release

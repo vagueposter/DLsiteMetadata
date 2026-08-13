@@ -55,6 +55,15 @@ If you can't find the game you're looking for in the search results, you can get
 
 In both cases, the plugin will fetch the metadata from the game page and set it to the game.
 
+### Proxy Configuration
+
+For geoblocked results, you can route metadata and search requests through a proxy server:
+
+- **Supported Protocols:** HTTP, HTTPS, SOCKS4 (including SOCKS4a for domain resolution), and SOCKS5.
+- **Authentication:** Supports optional Username and Password authentication.
+
+To configure, open the plugin settings in Playnite, check **Enable Proxy**, select your proxy type, and enter the hostname and port.
+
 ### Configuration
 
 You can configure the plugin by going to the plugin settings and setting the following values:
@@ -74,15 +83,21 @@ You can configure the plugin by going to the plugin settings and setting the fol
 | Include File Format as Features        | No             | This will include the File Format in the Features field in Playnite          |
 | Max Search Results                     | 30             | Maximum amount of search results that should appear                          |
 | Assign Game Product Format to Genres   | Yes            | This will assign work_type Product Format to the Genres field in Playnite    |
+| Enable Proxy                           | No             | Routes requests through a proxy server to bypass geoblocking                 |
+| Proxy Type                             | HTTP           | Proxy protocol (`HTTP`, `HTTPS`, `Socks4`, `Socks5`)                         |
+| Hostname                               | Empty          | Hostname or IP address of the proxy server                                   |
+| Port                                   | 8080           | Port number of the proxy server (1-65535)                                    |
+| Username (optional)                    | Empty          | Username for proxy authentication                                            |
+| Password (optional)                    | Empty          | Password for proxy authentication                                            |
 
 ## Roadmap
 
 - [x] Add the possibility to fetch metadata from every category at once
 - [x] Fetch a game by its work ID instead of the full URL
+- [x] Add proxy support (HTTP, HTTPS, SOCKS4, SOCKS5) for geoblocked regions
 - [ ] Automatic .pext packaging at every release
 - [ ] Add tests
 
 ## Acknowledgments
 
 * [erri120's Playnite.Extensions](https://github.com/erri120/Playnite.Extensions)
-

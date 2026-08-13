@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -286,7 +286,7 @@ public class DLsiteMetadataProvider(
 
         var isGameNameIdOrUrl = IsValidId(gameName) || IsValidUrl(gameName);
 
-        var scrapper = new DLsiteScrapper(Logger);
+        var scrapper = new DLsiteScrapper(Logger, settings);
 
         if (!IsValidUrl(dlsiteLink) && !isGameNameIdOrUrl)
         {

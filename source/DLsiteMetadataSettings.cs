@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using DLsiteMetadata.Enums;
+using DLsiteMetadata.Proxy;
 using Playnite.SDK;
 using Playnite.SDK.Data;
 
@@ -24,6 +25,13 @@ public class DLsiteMetadataSettings : ObservableObject
 
     private string _searchCategory = "All categories";
     private string _supportedLanguagesMappingTarget = "None";
+
+    private bool _enableProxy;
+    private ProxyType _proxyType = ProxyType.HTTP;
+    private string _proxyHost = string.Empty;
+    private int _proxyPort = 8080;
+    private string _proxyUsername = string.Empty;
+    private string _proxyPassword = string.Empty;
 
     [DontSerialize]
     public List<string> AvailableSearchCategory { get; } =
@@ -75,6 +83,15 @@ public class DLsiteMetadataSettings : ObservableObject
         "Swedish",
         "Thai",
         "Vietnamese"
+    ];
+
+    [DontSerialize]
+    public List<ProxyType> AvailableProxyTypes { get; } =
+    [
+        ProxyType.HTTP,
+        ProxyType.HTTPS,
+        ProxyType.Socks4,
+        ProxyType.Socks5
     ];
 
     public string SearchCategory
@@ -153,6 +170,42 @@ public class DLsiteMetadataSettings : ObservableObject
     {
         get => _maxSearchResults;
         set => SetValue(ref _maxSearchResults, value);
+    }
+
+    public bool EnableProxy
+    {
+        get => _enableProxy;
+        set => SetValue(ref _enableProxy, value);
+    }
+
+    public ProxyType ProxyType
+    {
+        get => _proxyType;
+        set => SetValue(ref _proxyType, value);
+    }
+
+    public string ProxyHost
+    {
+        get => _proxyHost;
+        set => SetValue(ref _proxyHost, value);
+    }
+
+    public int ProxyPort
+    {
+        get => _proxyPort;
+        set => SetValue(ref _proxyPort, value);
+    }
+
+    public string ProxyUsername
+    {
+        get => _proxyUsername;
+        set => SetValue(ref _proxyUsername, value);
+    }
+
+    public string ProxyPassword
+    {
+        get => _proxyPassword;
+        set => SetValue(ref _proxyPassword, value);
     }
 
     public SupportedLanguages GetSupportedLanguage()
@@ -242,6 +295,7 @@ public class DLsiteMetadataSettingsViewModel : ObservableObject, ISettings
     {
         // Code executed when user decides to confirm changes made since BeginEdit was called.
         // This method should save settings made to Option1 and Option2.
+        ProxyHelper.ClearBridges();
         _plugin.SavePluginSettings(Settings);
     }
 
@@ -267,6 +321,18 @@ public class DLsiteMetadataSettingsViewModel : ObservableObject, ISettings
         if (!Settings.MaxSearchResultsSteps.Contains(Settings.MaxSearchResults))
             errors.Add("Selected search results is not in the list of steps.");
 
-        return true;
+        if (Settings.EnableProxy)
+        {
+            if (string.IsNullOrWhiteSpace(Settings.ProxyHost))
+                errors.Add("Proxy Hostname cannot be empty when proxy is enabled.");
+
+            if (Settings.ProxyPort <= 0 || Settings.ProxyPort > 65535)
+                errors.Add("Proxy Port must be between 1 and 65535.");
+
+            if (!Settings.AvailableProxyTypes.Contains(Settings.ProxyType))
+                errors.Add("Selected proxy type is not supported.");
+        }
+
+        return errors.Count == 0;
     }
 }

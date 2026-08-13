@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -11,16 +11,42 @@ using AngleSharp.Dom;
 using AngleSharp.Extensions;
 using DLsiteMetadata.Enums;
 using DLsiteMetadata.Exceptions;
+using DLsiteMetadata.Proxy;
 using Newtonsoft.Json.Linq;
 using Playnite.SDK;
 
 namespace DLsiteMetadata;
 
-public class DLsiteScrapper(ILogger logger)
+public class DLsiteScrapper(ILogger logger, DLsiteMetadataSettings settings = null)
 {
     private const SupportedLanguages DefaultLanguage = SupportedLanguages.en_US;
 
     public const string SiteBaseUrl = "https://www.dlsite.com/";
+
+    private HttpClient CreateHttpClient(SupportedLanguages language)
+    {
+        var handler = new HttpClientHandler
+        {
+            UseCookies = true,
+            CookieContainer = new CookieContainer()
+        };
+
+        var baseUri = new Uri(SiteBaseUrl);
+        handler.CookieContainer.Add(baseUri, new Cookie("locale", language.ToString(), "/", ".dlsite.com"));
+        handler.CookieContainer.Add(baseUri, new Cookie("loginchecked", "1", "/", ".dlsite.com"));
+
+        if (settings != null && settings.EnableProxy && !string.IsNullOrWhiteSpace(settings.ProxyHost))
+        {
+            var proxy = ProxyHelper.GetWebProxy(settings);
+            if (proxy != null)
+            {
+                handler.Proxy = proxy;
+                handler.UseProxy = true;
+            }
+        }
+
+        return new HttpClient(handler);
+    }
 
     public async Task<DLsiteScrapperResult> ScrapGamePage(
         string url,
@@ -37,13 +63,7 @@ public class DLsiteScrapper(ILogger logger)
 
         try
         {
-            var handler = new HttpClientHandler { UseCookies = true, CookieContainer = new CookieContainer() };
-            var baseUri = new Uri(SiteBaseUrl);
-
-            handler.CookieContainer.Add(baseUri, new Cookie("locale", language.ToString(), "/", ".dlsite.com"));
-            handler.CookieContainer.Add(baseUri, new Cookie("loginchecked", "1", "/", ".dlsite.com"));
-
-            using var client = new HttpClient(handler);
+            using var client = CreateHttpClient(language);
             res = await client.GetAsync(url);
             res.EnsureSuccessStatusCode();
         }
@@ -338,13 +358,7 @@ public class DLsiteScrapper(ILogger logger)
 
         searchUrl = string.Format(searchUrl, searchCategory, query, maxSearchResults, language.ToString());
 
-        var handler = new HttpClientHandler { UseCookies = true, CookieContainer = new CookieContainer() };
-        var baseUri = new Uri(SiteBaseUrl);
-
-        handler.CookieContainer.Add(baseUri, new Cookie("locale", language.ToString(), "/", ".dlsite.com"));
-        handler.CookieContainer.Add(baseUri, new Cookie("loginchecked", "1", "/", ".dlsite.com"));
-
-        using var client = new HttpClient(handler);
+        using var client = CreateHttpClient(language);
         var responseBody = await client.GetStringAsync(SiteBaseUrl + searchUrl);
 
         var context = BrowsingContext.New(Configuration.Default);
@@ -374,13 +388,7 @@ public class DLsiteScrapper(ILogger logger)
     {
         try
         {
-            var handler = new HttpClientHandler { UseCookies = true, CookieContainer = new CookieContainer() };
-            var baseUri = new Uri("https://www.dlsite.com");
-
-            handler.CookieContainer.Add(baseUri, new Cookie("locale", language.ToString(), "/", ".dlsite.com"));
-            handler.CookieContainer.Add(baseUri, new Cookie("loginchecked", "1", "/", ".dlsite.com"));
-
-            using var client = new HttpClient(handler);
+            using var client = CreateHttpClient(language);
             var url = $"https://www.dlsite.com/maniax/product/info/ajax?product_id={productId}&cdn_cache_min=1";
 
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
