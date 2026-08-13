@@ -23,6 +23,9 @@ public class DLsiteMetadataSettings : ObservableObject
     private int _maxSearchResults = 30;
     private string _pageLanguage = "English";
 
+    private double _scoreScalingMin = 3.8;
+    private double _scoreScalingMax = 5.0;
+
     private string _searchCategory = "All categories";
     private string _supportedLanguagesMappingTarget = "None";
 
@@ -170,6 +173,18 @@ public class DLsiteMetadataSettings : ObservableObject
     {
         get => _maxSearchResults;
         set => SetValue(ref _maxSearchResults, value);
+    }
+
+    public double ScoreScalingMin
+    {
+        get => _scoreScalingMin;
+        set => SetValue(ref _scoreScalingMin, value);
+    }
+
+    public double ScoreScalingMax
+    {
+        get => _scoreScalingMax;
+        set => SetValue(ref _scoreScalingMax, value);
     }
 
     public bool EnableProxy
@@ -320,6 +335,15 @@ public class DLsiteMetadataSettingsViewModel : ObservableObject, ISettings
 
         if (!Settings.MaxSearchResultsSteps.Contains(Settings.MaxSearchResults))
             errors.Add("Selected search results is not in the list of steps.");
+
+        if (Settings.ScoreScalingMin < 0.0 || Settings.ScoreScalingMin > 5.0)
+            errors.Add("Score scaling minimum rating must be between 0.0 and 5.0.");
+
+        if (Settings.ScoreScalingMax < 0.0 || Settings.ScoreScalingMax > 5.0)
+            errors.Add("Score scaling maximum rating must be between 0.0 and 5.0.");
+
+        if (Settings.ScoreScalingMin >= Settings.ScoreScalingMax)
+            errors.Add("Score scaling minimum rating must be less than the maximum rating.");
 
         if (Settings.EnableProxy)
         {

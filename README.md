@@ -1,4 +1,4 @@
-﻿<br />
+<br />
 <div align="center">
   <a href="https://github.com/vagueposter/DLsiteMetadata">
     <img src="documentation/icon.png" alt="Logo" width="256" height="256">
@@ -55,6 +55,24 @@ If you can't find the game you're looking for in the search results, you can get
 
 In both cases, the plugin will fetch the metadata from the game page and set it to the game.
 
+### Community Score Scaling
+
+The plugin provides customizable **Score Scaling** to map a realistic DLsite rating range to Playnite's `0–100` Community Score:
+
+- **Default Minimum Rating (Score 0):** `3.8` (Ratings at or below 3.8 are assigned a score of `0`)
+- **Default Maximum Rating (Score 100):** `5.0` (Ratings at or above 5.0 are assigned a score of `100`)
+
+#### Scaling Examples (Default 3.8 – 5.0 Range):
+| DLsite Rating | Playnite Community Score |
+|---------------|--------------------------|
+| 3.80 or below | 0                        |
+| 4.10          | 25                       |
+| 4.40          | 50                       |
+| 4.70          | 75                       |
+| 5.00          | 100                      |
+
+> **Tip:** If you prefer unscaled linear conversion (0.0 – 5.0 mapped directly to 0 – 100), set **Minimum Rating** to `0.0` and **Maximum Rating** to `5.0` in the plugin settings.
+
 ### Proxy Configuration
 
 For geoblocked results, you can route metadata and search requests through a proxy server:
@@ -83,6 +101,8 @@ You can configure the plugin by going to the plugin settings and setting the fol
 | Include File Format as Features        | No             | This will include the File Format in the Features field in Playnite          |
 | Max Search Results                     | 30             | Maximum amount of search results that should appear                          |
 | Assign Game Product Format to Genres   | Yes            | This will assign work_type Product Format to the Genres field in Playnite    |
+| Minimum Rating (Score 0)               | 3.8            | DLsite rating mapping to 0 Community Score in Playnite (0.0 - 5.0)           |
+| Maximum Rating (Score 100)             | 5.0            | DLsite rating mapping to 100 Community Score in Playnite (0.0 - 5.0)         |
 | Enable Proxy                           | No             | Routes requests through a proxy server to bypass geoblocking                 |
 | Proxy Type                             | HTTP           | Proxy protocol (`HTTP`, `HTTPS`, `Socks4`, `Socks5`)                         |
 | Hostname                               | Empty          | Hostname or IP address of the proxy server                                   |
@@ -101,3 +121,4 @@ You can configure the plugin by going to the plugin settings and setting the fol
 ## Acknowledgments
 
 * [erri120's Playnite.Extensions](https://github.com/erri120/Playnite.Extensions)
+* [Mysterken's DLsiteMetadata](https://github.com/Mysterken/DLsiteMetadata)

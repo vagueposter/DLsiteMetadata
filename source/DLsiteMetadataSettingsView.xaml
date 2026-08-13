@@ -61,6 +61,41 @@
 
             <Separator Margin="0, 15, 0, 10" />
 
+            <TextBlock Text="Community Score Scaling" FontWeight="Bold" FontSize="14" Margin="0, 0, 0, 8"
+                       ToolTip="Rescales DLsite ratings into Playnite's 0-100 Community Score range so that differences between highly-rated games are clearly visible." />
+            <TextBlock Text="Rescales DLsite product ratings (0.0 - 5.0) to Playnite's Community Score (0 - 100) to better differentiate top-rated games."
+                       TextWrapping="Wrap" Margin="0, 0, 0, 8"
+                       ToolTip="Most DLsite products are rated between 4.0 and 5.0. Scaling widens this range in Playnite for better comparison." />
+
+            <Grid Margin="10, 0, 0, 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Minimum Rating -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Minimum Rating (Score 0):" VerticalAlignment="Center" Margin="0, 0, 0, 8"
+                           ToolTip="The DLsite rating that maps to a Community Score of 0. Ratings at or below this value will receive a score of 0. (Default: 3.8)" />
+                <TextBox Grid.Row="0" Grid.Column="1"
+                         Text="{Binding Settings.ScoreScalingMin}"
+                         HorizontalAlignment="Left" Width="100" Margin="0, 0, 0, 8"
+                         ToolTip="The DLsite rating that maps to a Community Score of 0. Ratings at or below this value will receive a score of 0. (Default: 3.8)" />
+
+                <!-- Maximum Rating -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Maximum Rating (Score 100):" VerticalAlignment="Center" Margin="0, 0, 0, 8"
+                           ToolTip="The DLsite rating that maps to a Community Score of 100. Ratings at or above this value will receive a score of 100. (Default: 5.0)" />
+                <TextBox Grid.Row="1" Grid.Column="1"
+                         Text="{Binding Settings.ScoreScalingMax}"
+                         HorizontalAlignment="Left" Width="100" Margin="0, 0, 0, 8"
+                         ToolTip="The DLsite rating that maps to a Community Score of 100. Ratings at or above this value will receive a score of 100. (Default: 5.0)" />
+            </Grid>
+
+            <Separator Margin="0, 15, 0, 10" />
+
             <TextBlock Text="Proxy Configuration" FontWeight="Bold" FontSize="14" Margin="0, 0, 0, 8" />
 
             <CheckBox Content="Enable Proxy" Margin="0, 0, 0, 10"

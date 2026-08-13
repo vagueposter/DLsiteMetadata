@@ -211,7 +211,20 @@ public class DLsiteMetadataProvider(
 
         if (_gameData.Rating == null) return base.GetCommunityScore(args);
 
-        return (int)(_gameData.Rating * 20);
+        var rating = _gameData.Rating.Value;
+        var min = settings.ScoreScalingMin;
+        var max = settings.ScoreScalingMax;
+
+        if (max <= min)
+        {
+            return (int)Math.Round(Math.Max(0.0, Math.Min(100.0, rating * 20.0)));
+        }
+
+        if (rating <= min) return 0;
+        if (rating >= max) return 100;
+
+        var scaledScore = (rating - min) / (max - min) * 100.0;
+        return (int)Math.Round(Math.Max(0.0, Math.Min(100.0, scaledScore)), MidpointRounding.AwayFromZero);
     }
 
     public override IEnumerable<MetadataProperty> GetPublishers(GetMetadataFieldArgs args)
