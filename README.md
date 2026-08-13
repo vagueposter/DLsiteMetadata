@@ -1,6 +1,6 @@
 ﻿<br />
 <div align="center">
-  <a href="https://github.com/Mysterken/DLsiteMetadata">
+  <a href="https://github.com/vagueposter/DLsiteMetadata">
     <img src="documentation/icon.png" alt="Logo" width="256" height="256">
   </a>
 
@@ -10,17 +10,17 @@
     Playnite metadata plugin that fetch from DLsite 
   </p>
 
-[![CodeFactor](https://www.codefactor.io/repository/github/mysterken/dlsitemetadata/badge)](https://www.codefactor.io/repository/github/mysterken/dlsitemetadata)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Mysterken/DLsiteMetadata)](https://github.com/Mysterken/DLsiteMetadata/releases/latest)
-![Language](https://img.shields.io/github/languages/top/Mysterken/DLsiteMetadata)
-[![GitHub](https://img.shields.io/github/license/Mysterken/DLsiteMetadata)](https://github.com/Mysterken/DLsiteMetadata/blob/master/LICENSE)  
-![GitHub downloads](https://img.shields.io/github/downloads/Mysterken/DLsiteMetadata/total)
-![GitHub stars](https://img.shields.io/github/stars/Mysterken/DLsiteMetadata?style=social)
+[![CodeFactor](https://www.codefactor.io/repository/github/vagueposter/dlsitemetadata/badge)](https://www.codefactor.io/repository/github/vagueposter/dlsitemetadata)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/vagueposter/DLsiteMetadata)](https://github.com/vagueposter/DLsiteMetadata/releases/latest)
+![Language](https://img.shields.io/github/languages/top/vagueposter/DLsiteMetadata)
+[![GitHub](https://img.shields.io/github/license/vagueposter/DLsiteMetadata)](https://github.com/vagueposter/DLsiteMetadata/blob/master/LICENSE)  
+![GitHub downloads](https://img.shields.io/github/downloads/vagueposter/DLsiteMetadata/total)
+![GitHub stars](https://img.shields.io/github/stars/vagueposter/DLsiteMetadata?style=social)
 </div>
 
 ### Installation
 
-1. Download and install the latest release from the [releases page](https://github.com/Mysterken/DLsiteMetadata/releases/latest).
+1. Download and install the latest release from the [releases page](https://github.com/vagueposter/DLsiteMetadata/releases/latest).
 
 ## Usage
 
