@@ -35,6 +35,7 @@ public class DLsiteMetadataSettings : ObservableObject
     private int _proxyPort = 8080;
     private string _proxyUsername = string.Empty;
     private string _proxyPassword = string.Empty;
+    private bool _enableJapaneseVpnFallback;
 
     [DontSerialize]
     public List<string> AvailableSearchCategory { get; } =
@@ -223,6 +224,12 @@ public class DLsiteMetadataSettings : ObservableObject
         set => SetValue(ref _proxyPassword, value);
     }
 
+    public bool EnableJapaneseVpnFallback
+    {
+        get => _enableJapaneseVpnFallback;
+        set => SetValue(ref _enableJapaneseVpnFallback, value);
+    }
+
     public SupportedLanguages GetSupportedLanguage()
     {
         return _pageLanguage switch
@@ -312,6 +319,8 @@ public class DLsiteMetadataSettingsViewModel : ObservableObject, ISettings
         // This method should save settings made to Option1 and Option2.
         ProxyHelper.ClearBridges();
         _plugin.SavePluginSettings(Settings);
+        if (Settings.EnableJapaneseVpnFallback)
+            VpnGateProxyManager.WarmUpInBackground(LogManager.GetLogger());
     }
 
     public bool VerifySettings(out List<string> errors)

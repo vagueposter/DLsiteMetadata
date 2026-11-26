@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Windows.Controls;
+using DLsiteMetadata.Proxy;
 using JetBrains.Annotations;
 using Playnite.SDK;
+using Playnite.SDK.Events;
 using Playnite.SDK.Plugins;
 
 namespace DLsiteMetadata;
@@ -10,11 +13,13 @@ namespace DLsiteMetadata;
 [UsedImplicitly]
 public class DLsiteMetadataPlugin : MetadataPlugin
 {
+    private static readonly ILogger Logger = LogManager.GetLogger();
     private readonly IPlayniteAPI _playniteApi;
 
     public DLsiteMetadataPlugin(IPlayniteAPI api) : base(api)
     {
         _playniteApi = api;
+        VpnGateProxyManager.SetDataDirectory(Path.Combine(GetPluginUserDataPath(), "proxygate"));
         Settings = new DLsiteMetadataSettingsViewModel(this);
         Properties = new MetadataPluginProperties
         {
@@ -60,5 +65,18 @@ public class DLsiteMetadataPlugin : MetadataPlugin
     public override UserControl GetSettingsView(bool firstRunSettings)
     {
         return new DLsiteMetadataSettingsView();
+    }
+
+    public override void OnApplicationStarted(OnApplicationStartedEventArgs args)
+    {
+        base.OnApplicationStarted(args);
+        if (Settings.Settings.EnableJapaneseVpnFallback)
+            VpnGateProxyManager.WarmUpInBackground(Logger);
+    }
+
+    public override void OnApplicationStopped(OnApplicationStoppedEventArgs args)
+    {
+        ProxyHelper.ClearBridges();
+        base.OnApplicationStopped(args);
     }
 }

@@ -8,12 +8,20 @@ using System.Threading.Tasks;
 using AngleSharp;
 using AngleSharp.Extensions;
 using DLsiteMetadata.Enums;
+using DLsiteMetadata.Exceptions;
 using DLsiteMetadata.Proxy;
+using Newtonsoft.Json.Linq;
 using Playnite.SDK;
 
 namespace DLsiteMetadata;
 
-public class DLsiteScrapper(ILogger logger, DLsiteMetadataSettings settings = null)
+public class DLsiteScrapper(
+    ILogger logger,
+    DLsiteMetadataSettings settings = null,
+    Func<Task<IWebProxy>> fallbackProxyFactory = null,
+    Func<IWebProxy, DLsiteProductApi> apiFactory = null,
+    TimeSpan? fallbackRetryTimeout = null,
+    TimeSpan? fallbackRetryDelay = null)
 {
     private const SupportedLanguages DefaultLanguage = SupportedLanguages.en_US;
 
@@ -62,10 +70,49 @@ public class DLsiteScrapper(ILogger logger, DLsiteMetadataSettings settings = nu
         var productId = match.Groups["id"].Value.ToUpperInvariant();
         var site = match.Groups["site"].Value.ToLowerInvariant();
 
-        using var api = new DLsiteProductApi(logger, settings: settings);
-        var product = await api.FetchProductAsync(productId, site, language);
+        using var api = apiFactory != null
+            ? apiFactory(null)
+            : new DLsiteProductApi(logger, settings: settings);
+        JObject product;
+        try
+        {
+            product = await api.FetchProductAsync(productId, site, language).ConfigureAwait(false);
+        }
+        catch (ProductUnavailableException ex) when (ex.IsHiddenByCountry && (settings?.EnableJapaneseVpnFallback ?? false))
+        {
+            logger?.Info($"Product {productId} is unavailable in this region; retrying via Japanese VPNGate fallback.");
+
+            var getProxy = fallbackProxyFactory ?? (() => VpnGateProxyManager.GetProxyAsync(logger));
+            var fallbackProxy = await getProxy().ConfigureAwait(false);
+
+            var retryDeadline = DateTime.UtcNow + (fallbackRetryTimeout ?? TimeSpan.FromSeconds(30));
+            var retryDelay = fallbackRetryDelay ?? TimeSpan.FromSeconds(1);
+
+            while (true)
+            {
+                try
+                {
+                    using var fallbackApi = apiFactory != null
+                        ? apiFactory(fallbackProxy)
+                        : new DLsiteProductApi(logger, settings: settings, proxyOverride: fallbackProxy, timeout: TimeSpan.FromSeconds(20));
+
+                    product = await fallbackApi.FetchProductAsync(productId, site, language).ConfigureAwait(false);
+                    break;
+                }
+                catch (Exception retryEx) when (IsTransientFallbackFailure(retryEx) && DateTime.UtcNow < retryDeadline)
+                {
+                    logger?.Debug($"Japanese VPNGate fallback attempt failed ({retryEx.Message}); retrying...");
+                    await Task.Delay(retryDelay).ConfigureAwait(false);
+                }
+            }
+        }
 
         return DLsiteProductMapper.Map(product, language, categoryMappingTarget);
+    }
+
+    private static bool IsTransientFallbackFailure(Exception ex)
+    {
+        return ex is HttpRequestException || ex is DLsiteApiException || ex is OperationCanceledException;
     }
 
     public async Task<List<DLsiteSearchResult>> ScrapSearchPage(

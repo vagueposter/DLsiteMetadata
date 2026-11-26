@@ -55,5 +55,6 @@ public static class ProxyHelper
             }
         }
         ActiveBridges.Clear();
+        VpnGateProxyManager.Stop();
     }
 }

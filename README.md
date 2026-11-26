@@ -55,6 +55,24 @@ If you can't find the game you're looking for in the search results, you can get
 
 In both cases, the plugin will fetch the metadata from the game page and set it to the game.
 
+### DLsite Region Lock Bypass
+
+For products unavailable in your country/region, you can bypass DLsite geoblocking automatically or with a manual proxy.
+
+#### Automatic VPNGate Proxy
+
+Enable **Enable Automatic VPNGate Proxy** in the plugin settings to automatically fetch metadata for region-locked titles through a Japanese server.
+
+- **How it works:** Uses the bundled `proxygate` userspace bridge to connect to a Japanese node from [VPNGate](https://www.vpngate.net/en/) over a local SOCKS5 tunnel without admin rights or system-wide network changes.
+- **On-demand bypass:** Direct connections are used first, and only region-locked products are retried through the Japanese tunnel.
+
+#### Manual Proxy Configuration
+
+As an alternative to the above you can **Enable Manual Proxy** to route all DLsite metadata and search requests through your configured proxy server.
+
+- **Supported Protocols:** HTTP, HTTPS, SOCKS4 (including SOCKS4a), and SOCKS5.
+- **Authentication:** Supports optional Username and Password authentication.
+
 ### Community Score Scaling
 
 The plugin provides customizable **Score Scaling** to map a realistic DLsite rating range to Playnite's `0–100` Community Score:
@@ -72,15 +90,6 @@ The plugin provides customizable **Score Scaling** to map a realistic DLsite rat
 | 5.00          | 100                      |
 
 > **Tip:** If you prefer unscaled linear conversion (0.0 – 5.0 mapped directly to 0 – 100), set **Minimum Rating** to `0.0` and **Maximum Rating** to `5.0` in the plugin settings.
-
-### Proxy Configuration
-
-For geoblocked results, you can route metadata and search requests through a proxy server:
-
-- **Supported Protocols:** HTTP, HTTPS, SOCKS4 (including SOCKS4a for domain resolution), and SOCKS5.
-- **Authentication:** Supports optional Username and Password authentication.
-
-To configure, open the plugin settings in Playnite, check **Enable Proxy**, select your proxy type, and enter the hostname and port.
 
 ### Configuration
 
@@ -103,7 +112,8 @@ You can configure the plugin by going to the plugin settings and setting the fol
 | Assign Game Product Format to Genres   | Yes            | This will assign work_type Product Format to the Genres field in Playnite    |
 | Minimum Rating (Score 0)               | 3.8            | DLsite rating mapping to 0 Community Score in Playnite (0.0 - 5.0)           |
 | Maximum Rating (Score 100)             | 5.0            | DLsite rating mapping to 100 Community Score in Playnite (0.0 - 5.0)         |
-| Enable Proxy                           | No             | Routes requests through a proxy server to bypass geoblocking                 |
+| Enable Automatic VPNGate Proxy         | No             | Bypasses region-locked DLsite products using a Japanese VPNGate node         |
+| Enable Manual Proxy                    | No             | Routes requests through a manual proxy server to bypass geoblocking          |
 | Proxy Type                             | HTTP           | Proxy protocol (`HTTP`, `HTTPS`, `Socks4`, `Socks5`)                         |
 | Hostname                               | Empty          | Hostname or IP address of the proxy server                                   |
 | Port                                   | 8080           | Port number of the proxy server (1-65535)                                    |

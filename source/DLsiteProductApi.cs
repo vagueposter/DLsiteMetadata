@@ -32,7 +32,12 @@ public class DLsiteProductApi : IDisposable
     private readonly bool _ownsClient;
     private readonly ILogger _logger;
 
-    public DLsiteProductApi(ILogger logger, HttpClient client = null, DLsiteMetadataSettings settings = null)
+    public DLsiteProductApi(
+        ILogger logger,
+        HttpClient client = null,
+        DLsiteMetadataSettings settings = null,
+        IWebProxy proxyOverride = null,
+        TimeSpan? timeout = null)
     {
         _logger = logger;
         if (client != null)
@@ -41,7 +46,7 @@ public class DLsiteProductApi : IDisposable
             return;
         }
 
-        var proxy = ProxyHelper.GetWebProxy(settings);
+        var proxy = proxyOverride ?? ProxyHelper.GetWebProxy(settings);
         if (proxy != null)
         {
             var handler = new HttpClientHandler
@@ -50,7 +55,7 @@ public class DLsiteProductApi : IDisposable
                 Proxy = proxy,
                 UseProxy = true
             };
-            _client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
+            _client = new HttpClient(handler) { Timeout = timeout ?? TimeSpan.FromSeconds(30) };
             _ownsClient = true;
         }
         else
@@ -143,7 +148,7 @@ public class DLsiteProductApi : IDisposable
 
         var hiddenByCountry = (meta?["restriction"] as JObject)?["hiddenByCountry"];
         if (hiddenByCountry?.Type == JTokenType.Boolean && (bool)hiddenByCountry)
-            throw new ProductUnavailableException("You cannot buy this product from the country/region you live in");
+            throw new ProductUnavailableException("You cannot buy this product from the country/region you live in", isHiddenByCountry: true);
 
         if (code == 404)
         {

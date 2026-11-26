@@ -101,6 +101,7 @@
     <Compile Include="Properties\AssemblyInfo.cs"/>
     <Compile Include="Proxy\LocalProxyBridge.cs" />
     <Compile Include="Proxy\ProxyHelper.cs" />
+    <Compile Include="Proxy\VpnGateProxyManager.cs" />
     <Compile Include="SupportedLanguageNames.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -110,6 +111,9 @@
     </None>
     <None Include="packages.config"/>
     <None Include="Resources\DLsiteLogo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\proxygate.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

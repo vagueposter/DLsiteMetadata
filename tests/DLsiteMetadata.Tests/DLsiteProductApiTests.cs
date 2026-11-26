@@ -66,6 +66,7 @@ public class DLsiteProductApiTests
             Api(handler).FetchProductAsync("RJ99999999", "maniax", SupportedLanguages.en_US));
 
         Assert.False(string.IsNullOrWhiteSpace(ex.Message));
+        Assert.False(ex.IsHiddenByCountry);
         Assert.Single(handler.Requests);
     }
 
@@ -78,6 +79,7 @@ public class DLsiteProductApiTests
             Api(handler).FetchProductAsync("RJ01099639", "maniax", SupportedLanguages.en_US));
 
         Assert.Contains("country/region", ex.Message);
+        Assert.True(ex.IsHiddenByCountry);
         Assert.Single(handler.Requests);
     }
 
