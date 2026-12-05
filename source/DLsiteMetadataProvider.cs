@@ -16,7 +16,7 @@ public class DLsiteMetadataProvider(
     DLsiteMetadataSettings settings)
     : OnDemandMetadataProvider
 {
-    private const string WorkIdPattern = @"(?:RJ|RE|BJ|VJ)(?:\d{6}|\d{8})";
+    private const string WorkIdPattern = @"(?:RJ|RE|BJ|VJ)(?:\d{8}|\d{6})(?!\d)";
     private static readonly ILogger Logger = LogManager.GetLogger();
 
     private List<MetadataField> _availableFields;
@@ -292,16 +292,16 @@ public class DLsiteMetadataProvider(
     {
         if (_gameData != null) return;
 
-        var dlsiteLink = options.GameData.Links?.FirstOrDefault(
+        var dlsiteLink = options.GameData?.Links?.FirstOrDefault(
             link => link.Name.Equals("DLsite", StringComparison.OrdinalIgnoreCase)
         )?.Url;
         var gameName = options.GameData?.Name;
 
-        var isGameNameIdOrUrl = IsValidId(gameName) || IsValidUrl(gameName);
+        var url = ResolveProductUrl(dlsiteLink, gameName);
 
         var scrapper = new DLsiteScrapper(Logger, settings);
 
-        if (!IsValidUrl(dlsiteLink) && !isGameNameIdOrUrl)
+        if (url == null)
         {
             var selectedGame = (DLsiteItemOption)playniteApi.Dialogs.ChooseItemWithSearch(
                 null,
@@ -367,14 +367,11 @@ public class DLsiteMetadataProvider(
 
             if (selectedGame == null) return;
 
-            dlsiteLink = selectedGame.Link;
+            url = selectedGame.Link;
         }
 
         try
         {
-            var link = dlsiteLink ?? gameName;
-            var url = IsValidUrl(link) ? link : $"https://www.dlsite.com/home/work/=/product_id/{gameName}.html";
-
             var gameTask = scrapper.ScrapGamePage(url, settings.GetSupportedLanguage(), settings.CategoryMappingTarget);
             gameTask.Wait();
 
@@ -465,18 +462,34 @@ public class DLsiteMetadataProvider(
         return fields;
     }
 
-    private static bool IsValidId(string id)
+    internal static string ResolveProductUrl(string dlsiteLink, string gameName)
     {
-        if (string.IsNullOrWhiteSpace(id)) return false;
-        var match = Regex.Match(id, WorkIdPattern);
-        return match.Success;
+        if (IsValidUrl(dlsiteLink)) return dlsiteLink;
+        if (IsValidUrl(gameName)) return gameName;
+        if (TryExtractWorkId(gameName, out var workId))
+            return $"https://www.dlsite.com/home/work/=/product_id/{workId}.html";
+
+        return null;
+    }
+
+    internal static bool TryExtractWorkId(string input, out string workId)
+    {
+        workId = null;
+        if (string.IsNullOrWhiteSpace(input)) return false;
+
+        var match = Regex.Match(input, WorkIdPattern, RegexOptions.IgnoreCase);
+        if (!match.Success) return false;
+
+        workId = match.Value.ToUpperInvariant();
+        return true;
     }
 
     private static bool IsValidUrl(string url)
     {
         if (string.IsNullOrWhiteSpace(url)) return false;
         var match = Regex.Match(url,
-            $@"https://www\.dlsite\.com/(home|soft|maniax|pro|aix)/work/=/product_id/{WorkIdPattern}");
+            $@"https://www\.dlsite\.com/(home|soft|maniax|pro|aix)/work/=/product_id/{WorkIdPattern}",
+            RegexOptions.IgnoreCase);
         return match.Success;
     }
 }

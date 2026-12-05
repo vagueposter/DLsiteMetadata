@@ -55,6 +55,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DLsiteMetadataProviderTests.cs"/>
     <Compile Include="DLsiteProductApiTests.cs"/>
     <Compile Include="DLsiteProductMapperTests.cs"/>
     <Compile Include="LiveApiTests.cs"/>
